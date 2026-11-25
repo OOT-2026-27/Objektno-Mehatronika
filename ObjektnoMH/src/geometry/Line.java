@@ -1,10 +1,9 @@
 package geometry;
 
-public class Line {
+public class Line extends Shape{
 
 	private Point startPoint;
 	private Point endPoint;
-	private boolean selected;
 	
 	public Line() {
 		
@@ -24,6 +23,19 @@ public class Line {
 		return startPoint.distance(endPoint);
 	}
 	
+	@Override
+	public void moveTo(int x, int y) {
+		// Metoda bez implementacije
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		startPoint.moveBy(byX, byY);
+		endPoint.moveBy(byX, byY);
+	}
+	
+	@Override
 	public boolean contains(int x, int y) {
 		Point click = new Point(x,y);
 		return (length() - (startPoint.distance(click) + endPoint.distance(click))) <= 2;
@@ -34,6 +46,15 @@ public class Line {
 	public String toString() {
 		return String.format("(%s, %s) -> (%s,%s)", 
 				startPoint.getX(), startPoint.getY(), endPoint.getX(), endPoint.getY());
+	}
+	
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Line) {
+			Line temp = (Line) o;
+			return (int) (length() - temp.length());
+		}
+		return 0;
 	}
 	
 	@Override
@@ -63,13 +84,9 @@ public class Line {
 		this.endPoint = endPoint;
 	}
 
-	public boolean isSelected() {
-		return selected;
-	}
+	
 
-	public void setSelected(boolean selected) {
-		this.selected = selected;
-	}
+	
 	
 	
 }

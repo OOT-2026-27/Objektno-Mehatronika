@@ -1,11 +1,10 @@
 package geometry;
 
-public class Rectangle {
+public class Rectangle extends Shape{
 
 	private Point upperLeft;
 	private int width;
 	private int height;
-	private boolean selected;
 	
 	public Rectangle() {
 		
@@ -30,6 +29,20 @@ public class Rectangle {
 		return 2*height + 2*width;
 	}
 	
+	
+	@Override
+	public void moveTo(int x, int y) {
+		upperLeft.moveTo(x, y);
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		upperLeft.moveBy(byX, byY);
+		
+	}
+	
+	@Override
 	public boolean contains(int x, int y) {
 		return
 		(x >= upperLeft.getX() && x <= upperLeft.getX() + width)
@@ -44,6 +57,15 @@ public class Rectangle {
 	@Override
 	public String toString() {
 		return String.format("Upper left: (%s, %s), width: %s, height: %s", upperLeft.getX(), upperLeft.getY(), width , height);
+	}
+	
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Rectangle) {
+			Rectangle temp = (Rectangle) o;
+			return (int) (area() - temp.area());
+		}
+		return 0;
 	}
 	
 	@Override
@@ -75,12 +97,8 @@ public class Rectangle {
 	public void setHeight(int height) {
 		this.height = height;
 	}
-	public boolean isSelected() {
-		return selected;
-	}
-	public void setSelected(boolean selected) {
-		this.selected = selected;
-	}
+
+
 	
 	
 	

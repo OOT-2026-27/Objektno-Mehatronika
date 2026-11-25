@@ -1,5 +1,8 @@
 package geometry;
 
+import java.util.ArrayList;
+import java.util.Collections;
+
 public class Testing {
 
 	public static void main(String[] args) {
@@ -79,19 +82,51 @@ public class Testing {
 //		System.out.println(c1.contains(click));
 		
 		Donut d1 = new Donut(new Point(50,50), 100, 30);
-		System.out.println("Centar kruga je: " + d1.getCenter());
-		System.out.println("Poluprecnik velikog kruga je: " + d1.getRadius());
-		System.out.println("Povrsina donuta je: " + d1.area());
-		System.out.println(d1);
+//		System.out.println("Centar kruga je: " + d1.getCenter());
+//		System.out.println("Poluprecnik velikog kruga je: " + d1.getRadius());
+//		System.out.println("Povrsina donuta je: " + d1.area());
+//		System.out.println(d1);
+//		
+//		System.out.println(d1 instanceof Donut);
+//		System.out.println(d1 instanceof Circle);
+//		System.out.println(d1 instanceof Object);
+//		
+//		System.out.println(c1 instanceof Donut);
 		
-		System.out.println(d1 instanceof Donut);
-		System.out.println(d1 instanceof Circle);
-		System.out.println(d1 instanceof Object);
+//		VEZBE 7
+		l1.setEndPoint(new Point(50,50));
+//		System.out.println(l1);
+		l1.moveBy(-50, -30);
+//		System.out.println(l1);
 		
-		System.out.println(c1 instanceof Donut);
+//		System.out.println(p1);
+//		System.out.println(p2);
+//		System.out.println(p1.compareTo(p2));
 		
+		ArrayList<Point> points = new ArrayList<Point>();
 		
+		points.add(p1);
+		points.add(p2);
+		Point p3 = new Point(300,300);
+		Point p4 = new Point(40,40);
+		points.add(p4);
+		points.add(p3);
 		
+		System.out.println("Nesortirana lista tacaka:");
+		for(Point p: points) {
+			System.out.println(p);
+		}
+		
+		Collections.sort(points);
+		System.out.println("Sortirana lista tacaka:");
+		for(Point p: points) {
+			System.out.println(p);
+		}
+		
+		Circle d2 = new Donut();
+		Circle d3 = new Donut(new Point(50,50),60,30);
+		
+		d3.compareTo(d2);
 		
 	}
 

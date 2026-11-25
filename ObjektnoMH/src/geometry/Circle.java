@@ -1,10 +1,9 @@
 package geometry;
 
-public class Circle {
+public class Circle extends Shape{
 
 	protected Point center;
 	protected int radius;
-	private boolean selected;
 	
 	public Circle() {
 		
@@ -25,9 +24,23 @@ public class Circle {
 	}
 	
 	public double area() {
+		System.out.println("Pozvana je area iz Circle-a");
 		return Math.PI * radius * radius;
 	}
 	
+	@Override
+	public void moveTo(int x, int y) {
+		center.moveTo(x, y);
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		center.moveBy(byX, byY);
+		
+	}
+	
+	@Override
 	public boolean contains(int x, int y) {
 		return center.distance(new Point(x,y)) <= radius;
 	}
@@ -39,6 +52,15 @@ public class Circle {
 	@Override
 	public String toString() {
 		return String.format("Center: (%s, %s), radius: %s", center.getX(), center.getY(), radius);
+	}
+	
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Circle) {
+			Circle temp = (Circle) o;
+			return (int) (area() - temp.area());
+		}
+		return 0;
 	}
 	
 	@Override
@@ -64,12 +86,8 @@ public class Circle {
 	public void setRadius(int radius) {
 		this.radius = radius;
 	}
-	public boolean isSelected() {
-		return selected;
-	}
-	public void setSelected(boolean selected) {
-		this.selected = selected;
-	}
+
+	
 	
 	
 }
