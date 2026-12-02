@@ -112,21 +112,62 @@ public class Testing {
 		points.add(p4);
 		points.add(p3);
 		
-		System.out.println("Nesortirana lista tacaka:");
-		for(Point p: points) {
-			System.out.println(p);
-		}
-		
-		Collections.sort(points);
-		System.out.println("Sortirana lista tacaka:");
-		for(Point p: points) {
-			System.out.println(p);
-		}
+//		System.out.println("Nesortirana lista tacaka:");
+//		for(Point p: points) {
+//			System.out.println(p);
+//		}
+//		
+//		Collections.sort(points);
+//		System.out.println("Sortirana lista tacaka:");
+//		for(Point p: points) {
+//			System.out.println(p);
+//		}
 		
 		Circle d2 = new Donut();
 		Circle d3 = new Donut(new Point(50,50),60,30);
 		
-		d3.compareTo(d2);
+//		d3.compareTo(d2);
+		
+//		VEZBE 8
+		
+//		1. Zadatak
+		
+//		int[] brojevi = new int[5];
+//		brojevi[0] = 4;
+//		brojevi[1] = 5;
+		
+//		int[] brojevi = {4,5,6,7,8};
+//		int i = brojevi.length-1;
+//		for(; i >=0; i--) {
+//			System.out.println(brojevi[i]);
+//		}
+		
+//		Promena vrednosti
+//		niz[i] = neka vrednost
+		
+//		2. Zadatak
+//		Niz od 10 brojeva, svaki element pomnoziti sa 5 i rezultat postaviti
+//		kao novu vrednost tog elementa u nizu
+		
+		int[] veciNiz = {1,2,3,4,5,6,7,8,9,10};
+		for(int i=0; i < veciNiz.length; i++) {
+			veciNiz[i] *= 5;
+//			veciNiz[i] = veciNiz[i] * 5;
+			System.out.println(veciNiz[i]);
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 	}
 

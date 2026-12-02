@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Circle extends Shape{
 
 	protected Point center;
@@ -26,6 +28,12 @@ public class Circle extends Shape{
 	public double area() {
 		System.out.println("Pozvana je area iz Circle-a");
 		return Math.PI * radius * radius;
+	}
+	
+	@Override
+	public void draw(Graphics g) {
+		g.drawOval(center.getX()-radius, center.getY()-radius, radius*2, radius*2);
+		
 	}
 	
 	@Override
@@ -86,6 +94,8 @@ public class Circle extends Shape{
 	public void setRadius(int radius) {
 		this.radius = radius;
 	}
+
+	
 
 	
 	
